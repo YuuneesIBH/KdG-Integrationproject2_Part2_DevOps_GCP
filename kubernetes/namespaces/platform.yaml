@@ -1,0 +1,10 @@
+# kubernetes/namespaces/platform.yaml
+# Namespace voor het platform (frontend, backend, integration-events)
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: platform
+  labels:
+    name: platform
+    environment: dev

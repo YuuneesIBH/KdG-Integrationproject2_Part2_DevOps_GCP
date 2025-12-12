@@ -1,0 +1,61 @@
+# kubernetes/ingress/ingress-rules.yaml
+# Ingress voor externe toegang tot de frontend
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: platform-ingress
+  namespace: platform
+  annotations:
+    kubernetes.io/ingress.class: "nginx"
+    # CORS headers toevoegen als nodig
+    nginx.ingress.kubernetes.io/enable-cors: "true"
+    nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS"
+    nginx.ingress.kubernetes.io/cors-allow-origin: "*"
+    # SSL Redirect (optioneel, later met Let's Encrypt)
+    # nginx.ingress.kubernetes.io/ssl-redirect: "true"
+spec:
+  rules:
+  # Default rule - frontend op root path
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-service
+            port:
+              number: 80
+      
+      # API paths voor backend (later toevoegen)
+      # - path: /api
+      #   pathType: Prefix
+      #   backend:
+      #     service:
+      #       name: backend-service
+      #       port:
+      #         number: 8080
+      
+      # Events API paths (later toevoegen)
+      # - path: /events
+      #   pathType: Prefix
+      #   backend:
+      #     service:
+      #       name: integration-events-service
+      #       port:
+      #         number: 8081
+
+---
+# Later toevoegen voor HTTPS met Let's Encrypt:
+# apiVersion: cert-manager.io/v1
+# kind: Certificate
+# metadata:
+#   name: platform-tls
+#   namespace: platform
+# spec:
+#   secretName: platform-tls-secret
+#   issuerRef:
+#     name: letsencrypt-prod
+#     kind: ClusterIssuer
+#   dnsNames:
+#   - jouw-domein.com
